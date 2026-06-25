@@ -1,14 +1,10 @@
 .theme-unsw .slide {
-  background: #fff;
+  background: linear-gradient(90deg, #ffdc00 0 18px, #fff 18px 100%);
   color: #181716;
 }
 
 .theme-unsw .slide::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 18px;
-  background: #ffdc00;
+  display: none;
 }
 
 .theme-unsw .slide-title {

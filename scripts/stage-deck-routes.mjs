@@ -15,7 +15,7 @@ for (const slug of fs.readdirSync(decksDir)) {
   const targetDir = path.join(distDir, slug);
   fs.mkdirSync(targetDir, { recursive: true });
   fs.copyFileSync(indexFile, path.join(targetDir, "index.html"));
-  for (const dir of ["assets", "generated"]) {
+  for (const dir of ["assets", "generated", "theme"]) {
     const source = path.join(distDir, dir);
     if (fs.existsSync(source)) {
       fs.cpSync(source, path.join(targetDir, dir), { recursive: true });

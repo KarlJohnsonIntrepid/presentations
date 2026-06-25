@@ -1,0 +1,8 @@
+{
+  "title": "Pre-Kickoff",
+  "slug": "pre-kickoff",
+  "theme": "unsw",
+  "slides": [
+    "slides/001-agent-maturity.md"
+  ]
+}

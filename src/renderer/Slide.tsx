@@ -40,6 +40,7 @@ export function Slide({ deckSlug, slide }: { deckSlug: string; slide: ParsedSlid
 
   return (
     <article ref={ref} className={`slide slide-${slide.layout}`} aria-label={slide.title}>
+      <img className="slide-brand-logo" src="./theme/unsw-logo.png" alt="UNSW" />
       <div className="slide-content" dangerouslySetInnerHTML={{ __html: html }} />
     </article>
   );

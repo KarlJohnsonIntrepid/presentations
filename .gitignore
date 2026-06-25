@@ -1,6 +1,8 @@
 node_modules/
 dist/
 public/generated/
+public/theme/
 src/generated/decks.ts
 .vite/
 dev-server*.log
+.idea/

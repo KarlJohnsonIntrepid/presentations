@@ -1,4 +1,4 @@
----
+  ---
 name: deck-author
 description: Create, revise, validate, and export Markdown-based presentation decks in this repo. Use when Codex is asked to add a new presentation, add or edit slides, generate speaker notes, create Mermaid diagrams, prepare training or technical decks, validate deck source files, or export deck PDFs.
 ---

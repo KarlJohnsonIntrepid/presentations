@@ -5,6 +5,7 @@ const root = process.cwd();
 const decksDir = path.join(root, "decks");
 const outFile = path.join(root, "src", "generated", "decks.ts");
 const generatedPublicDir = path.join(root, "public", "generated", "decks");
+const themePublicDir = path.join(root, "public", "theme");
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -40,6 +41,11 @@ const deckSlugs = fs.existsSync(decksDir)
   : [];
 
 const decks = deckSlugs.map(loadDeck);
+const preKickoffLogo = path.join(decksDir, "pre-kickoff", "assets", "unsw-logo.png");
+if (fs.existsSync(preKickoffLogo)) {
+  fs.mkdirSync(themePublicDir, { recursive: true });
+  fs.copyFileSync(preKickoffLogo, path.join(themePublicDir, "unsw-logo.png"));
+}
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(
