@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/generated/
+src/generated/decks.ts
+.vite/
+dev-server*.log

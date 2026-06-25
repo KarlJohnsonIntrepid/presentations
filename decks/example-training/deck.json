@@ -1,0 +1,10 @@
+{
+  "title": "Example Training Deck",
+  "slug": "example-training",
+  "theme": "unsw",
+  "slides": [
+    "slides/001-title.md",
+    "slides/002-local-first.md",
+    "slides/003-runtime-flow.md"
+  ]
+}
