@@ -226,13 +226,15 @@ button {
   opacity: 0.82;
 }
 
-.deck-chrome button {
+.deck-chrome button,
+.deck-chrome-link {
   margin-left: 16px;
   border: 1px solid rgb(255 255 255 / 30%);
   background: rgb(255 255 255 / 8%);
   color: #fff;
   padding: 4px 10px;
   border-radius: 6px;
+  text-decoration: none;
 }
 
 .notes-panel {

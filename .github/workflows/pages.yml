@@ -33,6 +33,12 @@ jobs:
       - name: Validate and build
         run: npm run check
 
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      - name: Export PDFs
+        run: npm run export:pdf:all
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

@@ -62,6 +62,9 @@ export function App() {
         <div>{deck.title}</div>
         <div>
           {index + 1} / {slides.length}
+          <a className="deck-chrome-link" href="./deck.pdf" download>
+            PDF
+          </a>
           <button type="button" onClick={() => setShowNotes((current) => !current)} aria-pressed={showNotes}>
             Notes
           </button>

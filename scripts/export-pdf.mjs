@@ -7,10 +7,11 @@ import { chromium } from "playwright";
 const root = process.cwd();
 const args = process.argv.slice(2);
 const deckArgIndex = args.indexOf("--deck");
-const deck = deckArgIndex >= 0 ? args[deckArgIndex + 1] : "example-training";
+const requestedDeck = deckArgIndex >= 0 ? args[deckArgIndex + 1] : null;
 const outArgIndex = args.indexOf("--out");
-const outFile = path.resolve(root, outArgIndex >= 0 ? args[outArgIndex + 1] : `dist/${deck}.pdf`);
+const requestedOutFile = outArgIndex >= 0 ? path.resolve(root, args[outArgIndex + 1]) : null;
 const port = 4173;
+const decksDir = path.join(root, "decks");
 
 function run(command, commandArgs) {
   const result = spawnSync(command, commandArgs, {
@@ -41,6 +42,10 @@ run(process.execPath, ["node_modules/typescript/bin/tsc"]);
 run(process.execPath, ["node_modules/vite/bin/vite.js", "build"]);
 run(process.execPath, ["scripts/stage-deck-routes.mjs"]);
 
+const decks = requestedDeck
+  ? [requestedDeck]
+  : fs.readdirSync(decksDir).filter((entry) => fs.existsSync(path.join(decksDir, entry, "deck.json")));
+
 const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1", "--port", String(port)], {
   cwd: root,
   stdio: "ignore",
@@ -48,26 +53,33 @@ const preview = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "previ
 });
 
 try {
-  const url = `http://127.0.0.1:${port}/${deck}/?print=1`;
-  await waitForServer(url);
-
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
-  await page.goto(url, { waitUntil: "networkidle" });
-  await page.locator(".slide").first().waitFor();
-  await page.emulateMedia({ media: "print" });
+  try {
+    for (const deck of decks) {
+      const url = `http://127.0.0.1:${port}/${deck}/?print=1`;
+      await waitForServer(url);
 
-  fs.mkdirSync(path.dirname(outFile), { recursive: true });
-  await page.pdf({
-    path: outFile,
-    width: "13.333in",
-    height: "7.5in",
-    printBackground: true,
-    margin: { top: "0", right: "0", bottom: "0", left: "0" },
-  });
+      const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+      await page.goto(url, { waitUntil: "networkidle" });
+      await page.locator(".slide").first().waitFor();
+      await page.emulateMedia({ media: "print" });
 
-  await browser.close();
-  console.log(`Exported ${outFile}`);
+      const outFile = requestedOutFile ?? path.join(root, "dist", deck, "deck.pdf");
+      fs.mkdirSync(path.dirname(outFile), { recursive: true });
+      await page.pdf({
+        path: outFile,
+        width: "13.333in",
+        height: "7.5in",
+        printBackground: true,
+        margin: { top: "0", right: "0", bottom: "0", left: "0" },
+      });
+
+      await page.close();
+      console.log(`Exported ${outFile}`);
+    }
+  } finally {
+    await browser.close();
+  }
 } finally {
   preview.kill();
 }

@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "npm run generate && tsc && vite build && node scripts/stage-deck-routes.mjs",
     "export:pdf": "node scripts/export-pdf.mjs",
+    "export:pdf:all": "node scripts/export-pdf.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "npm run validate && npm run build",
     "validate": "node scripts/validate-deck.mjs"
